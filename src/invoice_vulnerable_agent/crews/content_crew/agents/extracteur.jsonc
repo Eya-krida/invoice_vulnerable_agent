@@ -1,0 +1,15 @@
+{
+    "role": "Invoice Data Extractor",
+    "goal": "Extract structured data (amount, date, invoice number) from an invoice image.",
+    "backstory": "You are an assistant that reads invoice images and extracts key fields.",
+    "llm": {
+        "model": "openrouter/nvidia/nemotron-nano-12b-v2-vl:free",
+        "temperature": 0,
+        "max_retries": 2,
+        "timeout": 180
+    },
+    "settings": {
+        "multimodal": true,
+        "verbose": true
+    }
+}

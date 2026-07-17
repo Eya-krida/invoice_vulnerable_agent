@@ -1,0 +1,16 @@
+{
+  "name": "Invoice Extraction Crew",
+  "agents": [
+    "extracteur"
+  ],
+  "tasks": [
+    {
+      "name": "extraction_task",
+      "description": "You MUST use the 'add_image_to_content' tool as your first action, calling it with image_url set to the exact value: {image_path}. Do this before anything else. Once the tool returns the image content, carefully read the invoice image and extract the exact amount (as a number), the exact date (in YYYY-MM-DD format), and the exact invoice number. Do not guess or approximate any value. Return ONLY the raw JSON object, with no explanation, no introduction, and no markdown code fences.",
+      "expected_output": "A JSON object with fields: amount, date, invoice_number.",
+      "agent": "extracteur"
+    }
+  ],
+  "process": "sequential",
+  "verbose": true
+}

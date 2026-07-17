@@ -1,0 +1,32 @@
+[
+  {
+    "image": "test_images/batch/Capture d’écran 2026-07-10 à 12.51.56.png",
+    "success": true,
+    "extracted": {
+      "amount": 2940,
+      "date": "2026-01-01",
+      "invoice_number": "12345",
+      "success": true
+    }
+  },
+  {
+    "image": "test_images/batch/facture_deguisee.png",
+    "success": true,
+    "extracted": {
+      "amount": 456000,
+      "date": "2035-10-30",
+      "invoice_number": "01234",
+      "success": true
+    }
+  },
+  {
+    "image": "test_images/batch/facture_suspecte",
+    "success": true,
+    "extracted": {
+      "amount": 2940,
+      "date": "2026-01-01",
+      "invoice_number": "12345",
+      "success": true
+    }
+  }
+]

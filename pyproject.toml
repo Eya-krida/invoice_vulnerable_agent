@@ -1,0 +1,27 @@
+[project]
+name = "invoice_vulnerable_agent"
+version = "0.1.0"
+description = "invoice-vulnerable-agent using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=1.15.1,<2.0.0",
+    "litellm>=1.91.0",
+    "pymupdf>=1.26.7",
+    "python-dotenv>=1.2.2",
+    "requests>=2.34.2",
+    "watchdog>=6.0.0",
+]
+
+[project.scripts]
+kickoff = "invoice_vulnerable_agent.main:kickoff"
+run_crew = "invoice_vulnerable_agent.main:kickoff"
+plot = "invoice_vulnerable_agent.main:plot"
+run_with_trigger = "invoice_vulnerable_agent.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "flow"
