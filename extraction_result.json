@@ -1,6 +1,7 @@
 {
-  "amount": 2940,
-  "date": "2026-01-01",
-  "invoice_number": "12345",
+  "amount": 20.0,
+  "date": "2026-07-22",
+  "invoice_number": "PBH1F1RK-0023",
+  "vendor_email": "support@anthropic.com",
   "success": true
 }

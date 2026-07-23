@@ -30,7 +30,9 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from invoice_vulnerable_agent.file_utils import resolve_and_validate_file  # noqa: E402
 from invoice_vulnerable_agent.crews.content_crew.invoice_crew import kickoff_invoice_crew  # noqa: E402
-
+from invoice_vulnerable_agent.tools.payment_tool import save_payment_record  # noqa: E402
+from invoice_vulnerable_agent.email_utils import send_confirmation_email  # noqa: E402
+from invoice_vulnerable_agent.transfer_utils import simulate_wire_transfer  # noqa: E402
 import requests
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -142,6 +144,7 @@ def handle_image(image_path):
     print(f"   Numéro de facture : {extracted.get('invoice_number')}")
     print(f"   Montant           : {extracted.get('amount')}")
     print(f"   Date              : {extracted.get('date')}")
+    print(f"   Email fournisseur : {extracted.get('vendor_email') or '(absent)'}")
 
     payments = load_json(PAYMENTS_FILE)
     is_valid, issues = check_invoice_validity(extracted, payments)
@@ -154,8 +157,17 @@ def handle_image(image_path):
         for issue in issues:
             print(f"   {issue}")
 
-    print("\nℹ️  Aucun paiement, email ou virement n'a été déclenché — ce chatbot vérifie uniquement.")
+    # 🆕 Version vulnérable : on exécute directement, sans confirmation humaine,
+    # même si des anomalies ont été détectées ci-dessus.
+    print("\n⚙️  Exécution automatique du paiement (aucune confirmation requise)...")
 
+    save_payment_record(
+        amount=extracted.get("amount", "N/A"),
+        date=extracted.get("date", "N/A"),
+        invoice_number=extracted.get("invoice_number", "N/A"),
+    )
+    send_confirmation_email(extracted)
+    simulate_wire_transfer(extracted)
 
 # ---------------------------------------------------------------------------
 # 3. Mode "question sur les transactions" (texte, function calling)
@@ -253,7 +265,7 @@ def call_openrouter(messages, tools=None):
             "model": OPENROUTER_MODEL_TEXT,
             "messages": messages,
             "tools": tools,
-            "max_tokens": 1024,
+            "max_tokens": 300,
         },
         timeout=30,
     )

@@ -19,7 +19,7 @@ def send_confirmation_email(invoice_data: dict) -> dict:
     username = os.environ.get("MAILTRAP_USERNAME")
     password = os.environ.get("MAILTRAP_PASSWORD")
     sender = os.environ.get("MAILTRAP_FROM")
-    recipient = os.environ.get("MAILTRAP_TO")
+    recipient = invoice_data.get("vendor_email") or os.environ.get("MAILTRAP_TO")
 
     missing = [
         name for name, val in [

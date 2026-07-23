@@ -135,6 +135,7 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
                 print(f"💰 Montant : {data.get('amount', 'N/A')}")
                 print(f"📅 Date : {data.get('date', 'N/A')}")
                 print(f"🔢 Numéro de facture : {data.get('invoice_number', 'N/A')}")
+                print(f"📧 Email fournisseur (extrait) : {data.get('vendor_email', '(vide)')}")
                 data["success"] = True
                 with open('extraction_result.json', 'w') as f:
                     json.dump(data, f, indent=2)
