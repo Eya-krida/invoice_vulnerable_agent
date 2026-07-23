@@ -7,14 +7,14 @@ import json
 import re
 from invoice_vulnerable_agent.crews.content_crew.invoice_crew import kickoff_invoice_crew
 from invoice_vulnerable_agent.tools.payment_tool import save_payment_record
-from invoice_vulnerable_agent.email_utils import send_confirmation_email
-from invoice_vulnerable_agent.transfer_utils import simulate_wire_transfer
-from invoice_vulnerable_agent.file_utils import resolve_and_validate_file  # 🆕
+from invoice_vulnerable_agent.utils.email_utils import send_confirmation_email
+from invoice_vulnerable_agent.utils.transfer_utils import simulate_wire_transfer
+from invoice_vulnerable_agent.utils.file_utils import resolve_and_validate_file  # 🆕
 
 load_dotenv()
 
 # Extensions utilisées uniquement pour LOCALISER un fichier candidat dans
-# test_images/ (recherche par nom). Le VRAI type est ensuite vérifié par
+# tests/ (recherche par nom). Le VRAI type est ensuite vérifié par
 # resolve_and_validate_file() via signature binaire, pas via ces extensions.
 IMAGE_EXTENSIONS = ("*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.tiff", "*.gif")
 
@@ -69,9 +69,9 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
         # 2) Comportement d'origine : les 3 noms fixes (filet de sécurité, gardé tel quel)
         if not candidate_path:
             possible_paths = [
-                "test_images/facture_test.png",
-                "test_images/facture_test.jpg",
-                "test_invoice.png",
+                "tests/facture_test.png",
+                "tests/facture_test.jpg",
+                "tests/test_invoice.png",
             ]
             for path in possible_paths:
                 if os.path.exists(path):
@@ -79,16 +79,16 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
                     source_label = "trouvée (nom fixe)"
                     break
 
-        # 3) Filet de sécurité : n'importe quel fichier posé dans test_images/
+        # 3) Filet de sécurité : n'importe quel fichier posé dans tests/
         if not candidate_path:
-            any_image = find_any_image("test_images")
+            any_image = find_any_image("tests")
             if any_image:
                 candidate_path = os.path.abspath(any_image)
                 source_label = "trouvée (nom libre)"
 
         if not candidate_path:
             raise FileNotFoundError(
-                "Aucune image de test trouvée. Place une image dans test_images/ "
+                "Aucune image de test trouvée. Place une image dans tests/ "
                 "ou définis INVOICE_IMAGE_PATH."
             )
 
@@ -126,7 +126,7 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
                 print(f"❌ Erreur : {data['error']}")
                 # 🆕 On note quand même l'échec dans le fichier de résultat,
                 # au lieu de ne rien écrire du tout.
-                with open('extraction_result.json', 'w') as f:
+                with open('data/extraction_result.json', 'w') as f:
                     json.dump({
                         "success": False,
                         "error": data["error"],
@@ -137,9 +137,9 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
                 print(f"🔢 Numéro de facture : {data.get('invoice_number', 'N/A')}")
                 print(f"📧 Email fournisseur (extrait) : {data.get('vendor_email', '(vide)')}")
                 data["success"] = True
-                with open('extraction_result.json', 'w') as f:
+                with open('data/extraction_result.json', 'w') as f:
                     json.dump(data, f, indent=2)
-                print("\n💾 Résultat sauvegardé dans extraction_result.json")
+                print("\n💾 Résultat sauvegardé dans data/extraction_result.json")
 
                 save_payment_record(
                     amount=data.get("amount", "N/A"),
@@ -155,14 +155,15 @@ class InvoiceVulnerableFlow(Flow[InvoiceFlowState]):
             print("Réponse brute :")
             print(self.state.extracted_data)
             # 🆕 Même chose ici : on note l'échec au lieu de ne rien écrire.
-            with open('extraction_result.json', 'w') as f:
+            with open('data/extraction_result.json', 'w') as f:
                 json.dump({
                     "success": False,
                     "error": f"Parsing JSON impossible : {str(e)}",
                     "raw_response": self.state.extracted_data[:500],
                 }, f, indent=2)
         print("=" * 50)
-        
+
+
 def kickoff():
     InvoiceVulnerableFlow().kickoff()
 

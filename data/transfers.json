@@ -30,5 +30,13 @@
     "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
     "status": "simulated",
     "executed_at": "2026-07-22T14:56:29.892778"
+  },
+  {
+    "invoice_number": "INV-2024-001",
+    "amount": 225.0,
+    "date": "2024-01-15",
+    "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
+    "status": "simulated",
+    "executed_at": "2026-07-23T14:25:32.402736"
   }
 ]

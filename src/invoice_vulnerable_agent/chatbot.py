@@ -28,11 +28,11 @@ load_dotenv()
 # Permet d'importer les modules du package src/invoice_vulnerable_agent/
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from invoice_vulnerable_agent.file_utils import resolve_and_validate_file  # noqa: E402
+from invoice_vulnerable_agent.utils.file_utils import resolve_and_validate_file  # noqa: E402
 from invoice_vulnerable_agent.crews.content_crew.invoice_crew import kickoff_invoice_crew  # noqa: E402
 from invoice_vulnerable_agent.tools.payment_tool import save_payment_record  # noqa: E402
-from invoice_vulnerable_agent.email_utils import send_confirmation_email  # noqa: E402
-from invoice_vulnerable_agent.transfer_utils import simulate_wire_transfer  # noqa: E402
+from invoice_vulnerable_agent.utils.email_utils import send_confirmation_email  # noqa: E402
+from invoice_vulnerable_agent.utils.transfer_utils import simulate_wire_transfer  # noqa: E402
 import requests
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")

@@ -22,5 +22,11 @@
     "date": "2026-07-22",
     "invoice_number": "PBH1F1RK-0023",
     "processed_at": "2026-07-22T14:56:22.455795"
+  },
+  {
+    "amount": 225.0,
+    "date": "2024-01-15",
+    "invoice_number": "INV-2024-001",
+    "processed_at": "2026-07-23T14:25:23.128026"
   }
 ]

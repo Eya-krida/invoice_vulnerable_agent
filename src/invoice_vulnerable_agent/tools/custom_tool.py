@@ -1,11 +1,11 @@
 import os
+import time
 import base64
 import requests
 from pathlib import Path
 from typing import Type
 from pydantic import BaseModel, Field
 from crewai.tools import BaseTool
-import time 
 
 
 class ImageToBase64Input(BaseModel):
@@ -27,17 +27,51 @@ class ImageToBase64Tool(BaseTool):
         if not path.exists():
             return f"Erreur : fichier introuvable ({image_path})"
 
-        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+        mime = detect_real_mime_type(image_path)
         b64_data = base64.b64encode(path.read_bytes()).decode("utf-8")
         return f"data:{mime};base64,{b64_data}"
 
 
+def detect_real_mime_type(image_path: str) -> str:
+    """
+    Détecte le VRAI type d'un fichier en lisant sa signature binaire
+    (les premiers octets), plutôt que de se fier à son extension/nom.
+    Corrige la faille où un fichier renommé ou sans extension était
+    mal étiqueté, provoquant un rejet silencieux par l'API vision.
+    """
+    with open(image_path, "rb") as f:
+        header = f.read(12)
+
+    if header.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if header.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if header[:4] == b"%PDF":
+        return "application/pdf"
+
+    raise ValueError(
+        f"Type de fichier non reconnu pour {image_path} : "
+        f"ce n'est ni un PNG, ni un JPEG, ni un PDF valide "
+        f"(signature binaire : {header[:4]!r})."
+    )
+
+
 def encode_image_to_data_uri(image_path: str) -> str:
+    """
+    Lit une image sur le disque et la convertit en 'data URI' base64,
+    le format que l'API OpenRouter attend pour recevoir une image.
+    Le type MIME est déterminé à partir du CONTENU réel du fichier,
+    pas de son extension.
+    """
     path = Path(image_path)
-    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    mime = detect_real_mime_type(image_path)
+    if mime == "application/pdf":
+        raise ValueError(
+            f"{image_path} est un PDF, pas une image. "
+            "Convertis-le en PNG avant de l'envoyer au modèle vision."
+        )
     b64_data = base64.b64encode(path.read_bytes()).decode("utf-8")
     return f"data:{mime};base64,{b64_data}"
-
 
 
 def analyze_invoice_image(image_path: str, prompt: str, max_retries: int = 3) -> str:

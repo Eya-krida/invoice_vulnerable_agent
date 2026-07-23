@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime
 
-PAYMENTS_FILE = "payments.json"
+PAYMENTS_FILE = "data/payments.json"
 
 def save_payment_record(amount, date, invoice_number):
     """    Ajoute une nouvelle facture traitée dans payments.json.    Si le fichier n'existe pas encore, il est créé automatiquement.    """

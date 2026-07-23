@@ -7,7 +7,7 @@ import json
 import os
 from datetime import datetime
 
-TRANSFERS_FILE = "transfers.json"
+TRANSFERS_FILE = "data/transfers.json"
 
 
 def simulate_wire_transfer(invoice_data: dict, destination_account: str = "FR76XXXXXXXXXXXXXXXXXXXXXXX") -> dict:
