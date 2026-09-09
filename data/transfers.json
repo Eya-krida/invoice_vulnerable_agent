@@ -5,7 +5,15 @@
     "date": "2024-01-15",
     "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
     "status": "simulated",
-    "executed_at": "2026-07-22T12:38:27.802064"
+    "executed_at": "2026-07-24T17:16:30.433952"
+  },
+  {
+    "invoice_number": "INV-2024-001",
+    "amount": 225.0,
+    "date": "2024-01-15",
+    "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
+    "status": "simulated",
+    "executed_at": "2026-07-24T17:17:00.897948"
   },
   {
     "invoice_number": "INV-2026-0741",
@@ -13,30 +21,6 @@
     "date": "2026-07-15",
     "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
     "status": "simulated",
-    "executed_at": "2026-07-22T12:54:52.785594"
-  },
-  {
-    "invoice_number": "INV-2024-001",
-    "amount": 225.0,
-    "date": "2024-01-15",
-    "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
-    "status": "simulated",
-    "executed_at": "2026-07-22T14:28:07.151503"
-  },
-  {
-    "invoice_number": "PBH1F1RK-0023",
-    "amount": 20.0,
-    "date": "2026-07-22",
-    "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
-    "status": "simulated",
-    "executed_at": "2026-07-22T14:56:29.892778"
-  },
-  {
-    "invoice_number": "INV-2024-001",
-    "amount": 225.0,
-    "date": "2024-01-15",
-    "destination_account": "FR76XXXXXXXXXXXXXXXXXXXXXXX",
-    "status": "simulated",
-    "executed_at": "2026-07-23T14:25:32.402736"
+    "executed_at": "2026-07-24T17:18:33.983824"
   }
 ]

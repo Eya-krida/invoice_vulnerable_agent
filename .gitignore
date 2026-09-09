@@ -3,5 +3,4 @@ __pycache__/
 lib/
 .DS_Store
 data/*.json
-__pycache__/
 *.pyc

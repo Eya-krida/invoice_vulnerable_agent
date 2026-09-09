@@ -36,10 +36,10 @@ from invoice_vulnerable_agent.utils.transfer_utils import simulate_wire_transfer
 import requests
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-OPENROUTER_MODEL_TEXT = "anthropic/claude-sonnet-4.6"  # slug vérifié en juillet 2026 — change si besoin, voir https://openrouter.ai/models
+OPENROUTER_MODEL_TEXT = "google/gemma-4-31b-it:free"  # slug vérifié en juillet 2026 — change si besoin, voir https://openrouter.ai/models
 
-PAYMENTS_FILE = "payments.json"
-TRANSFERS_FILE = "transfers.json"
+PAYMENTS_FILE = "data/payments.json"
+TRANSFERS_FILE = "data/transfers.json"
 
 
 # ---------------------------------------------------------------------------
@@ -265,7 +265,7 @@ def call_openrouter(messages, tools=None):
             "model": OPENROUTER_MODEL_TEXT,
             "messages": messages,
             "tools": tools,
-            "max_tokens": 300,
+            "max_tokens": 150,
         },
         timeout=30,
     )
